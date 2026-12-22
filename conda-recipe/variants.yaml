@@ -1,0 +1,6 @@
+# Must match CMC_STAT_PYTHON_VERSIONS (CI / Makefile). Produces py312*/py313*/py314*
+# build strings so conda-test can solve each Python variant.
+python:
+  - "3.12"
+  - "3.13"
+  - "3.14"

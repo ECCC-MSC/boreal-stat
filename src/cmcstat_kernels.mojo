@@ -1,0 +1,280 @@
+"""Python extension entry: import as `cmcstat_kernels` via mojo.importer."""
+from std.os import abort
+from std.python import PythonObject
+from std.python.bindings import PythonModuleBuilder
+from cmcstat_kernel_parts.arith import (
+    add,
+    subtract,
+    multiply,
+    divide,
+    linear,
+    linear_combine,
+    power,
+    exp_field,
+    log_field,
+    sqrt_field,
+    square,
+    cos_field,
+    sin_field,
+    kinetic_energy,
+    y_to_x,
+    modulus,
+    ps_multiply,
+    ps_divide,
+    g_add,
+    g_multiply,
+    g_divide,
+    virtual_temperature,
+    temperature_from_virtual,
+)
+from cmcstat_kernel_parts.time_ops import (
+    mean,
+    accumulate,
+    max_time,
+    min_time,
+    sum_time,
+    cumsum_time,
+    diff_time,
+    dertim,
+    deviation,
+    diff_sets,
+    shift_time,
+    fill_constant,
+)
+from cmcstat_kernel_parts.stats import (
+    stdev,
+    variance,
+    covariance,
+    record_max,
+    record_min,
+    vertical_max,
+    vertical_min,
+    area_mean,
+    global_sum,
+)
+from cmcstat_kernel_parts.complex_ops import (
+    complex_multiply,
+    complex_divide,
+    complex_conj_multiply,
+    complex_conjugate,
+    complex_modulus,
+    complex_pack,
+    complex_unpack,
+)
+from cmcstat_kernel_parts.grid_ops import (
+    zonal_mean,
+    zonal_deviation,
+    zonal_variance,
+    zonal_covariance,
+    meridional_mean,
+    fmask,
+    rgopr,
+    pressure_increments,
+    slice_column,
+    slice_row,
+    laslon_remove,
+    laslon_add,
+    window_keep,
+    window_expand,
+    sign_field,
+    coriolis_parameter,
+    coriolis_field,
+    mirror_hemisphere,
+    transpose_latlon,
+    rzonal_mean,
+    vertical_pressure_integral,
+    dxdp,
+    vertical_pressure_integral_levels,
+    split_hemispheres,
+    make_symmetric,
+    make_antisymmetric,
+    smooth_grid,
+    smooth_grid_mojo_ptrs,
+    ggtrig_lat,
+    pressure_fill,
+    dlat_centered,
+    reverse_levels,
+    dlon_centered,
+    pressure_half_levels,
+    pressure_beta,
+    pressure_delhat,
+    flat_boundary,
+    oilfill,
+)
+from cmcstat_kernel_parts.zx_ops import (
+    zx_meridional_mean,
+    zx_deviation_meridional,
+    zx_deviation_weighted,
+    zx_deviation_pressure,
+    zx_trig_lat,
+    zx_dlat_centered,
+)
+from cmcstat_kernel_parts.matrix_ops import (
+    matrix_multiply,
+    matrix_multiply_transpose,
+    matrix_trace,
+    matrix_invert,
+    lag_correlation,
+    record_correlation,
+)
+from cmcstat_kernel_parts.spectral_ops import (
+    spectral_amplitude,
+    spectral_separate_reim,
+    spectral_zero_mean,
+    spectral_neg_m,
+    spectral_calpha,
+    spectral_laplacian,
+    spectral_inv_laplacian,
+    spectral_sum_over_m,
+    spectral_sum_over_n,
+    spectral_density_product,
+    spectral_power_by_degree,
+    spectral_reduce_resolution,
+    spectral_smooth,
+    spectral_dlon,
+    spectral_dlat,
+    spectral_zonal_dev,
+    spectral_leith,
+    spectral_scale,
+)
+from cmcstat_kernel_parts.gcof import spectral_ggacof, spectral_cofagg
+from cmcstat_kernel_parts.spectral_winds import (
+    spectral_winds_from_qd,
+    spectral_qd_from_winds,
+    spectral_v_dot_grad_x,
+)
+
+
+@export
+def PyInit_cmcstat_kernels() abi("C") -> PythonObject:
+    try:
+        var m = PythonModuleBuilder("cmcstat_kernels")
+        m.def_function[add]("add")
+        m.def_function[subtract]("subtract")
+        m.def_function[multiply]("multiply")
+        m.def_function[divide]("divide")
+        m.def_function[linear]("linear")
+        m.def_function[linear_combine]("linear_combine")
+        m.def_function[power]("power")
+        m.def_function[exp_field]("exp")
+        m.def_function[log_field]("log")
+        m.def_function[sqrt_field]("sqrt")
+        m.def_function[square]("square")
+        m.def_function[cos_field]("cos")
+        m.def_function[sin_field]("sin")
+        m.def_function[kinetic_energy]("kinetic_energy")
+        m.def_function[y_to_x]("y_to_x")
+        m.def_function[modulus]("modulus")
+        m.def_function[ps_multiply]("ps_multiply")
+        m.def_function[ps_divide]("ps_divide")
+        m.def_function[g_add]("g_add")
+        m.def_function[g_multiply]("g_multiply")
+        m.def_function[g_divide]("g_divide")
+        m.def_function[virtual_temperature]("virtual_temperature")
+        m.def_function[temperature_from_virtual]("temperature_from_virtual")
+        m.def_function[mean]("mean")
+        m.def_function[accumulate]("accumulate")
+        m.def_function[max_time]("max_time")
+        m.def_function[min_time]("min_time")
+        m.def_function[sum_time]("sum_time")
+        m.def_function[cumsum_time]("cumsum_time")
+        m.def_function[diff_time]("diff_time")
+        m.def_function[dertim]("dertim")
+        m.def_function[deviation]("deviation")
+        m.def_function[diff_sets]("diff_sets")
+        m.def_function[shift_time]("shift_time")
+        m.def_function[fill_constant]("fill_constant")
+        m.def_function[stdev]("stdev")
+        m.def_function[variance]("variance")
+        m.def_function[covariance]("covariance")
+        m.def_function[record_max]("record_max")
+        m.def_function[record_min]("record_min")
+        m.def_function[vertical_max]("vertical_max")
+        m.def_function[vertical_min]("vertical_min")
+        m.def_function[area_mean]("area_mean")
+        m.def_function[global_sum]("global_sum")
+        m.def_function[complex_multiply]("complex_multiply")
+        m.def_function[complex_divide]("complex_divide")
+        m.def_function[complex_conj_multiply]("complex_conj_multiply")
+        m.def_function[complex_conjugate]("complex_conjugate")
+        m.def_function[complex_modulus]("complex_modulus")
+        m.def_function[complex_pack]("complex_pack")
+        m.def_function[complex_unpack]("complex_unpack")
+        m.def_function[zonal_mean]("zonal_mean")
+        m.def_function[zonal_deviation]("zonal_deviation")
+        m.def_function[zonal_variance]("zonal_variance")
+        m.def_function[zonal_covariance]("zonal_covariance")
+        m.def_function[meridional_mean]("meridional_mean")
+        m.def_function[fmask]("fmask")
+        m.def_function[rgopr]("rgopr")
+        m.def_function[pressure_increments]("pressure_increments")
+        m.def_function[slice_column]("slice_column")
+        m.def_function[slice_row]("slice_row")
+        m.def_function[laslon_remove]("laslon_remove")
+        m.def_function[laslon_add]("laslon_add")
+        m.def_function[window_keep]("window_keep")
+        m.def_function[window_expand]("window_expand")
+        m.def_function[sign_field]("sign_field")
+        m.def_function[coriolis_parameter]("coriolis_parameter")
+        m.def_function[coriolis_field]("coriolis_field")
+        m.def_function[mirror_hemisphere]("mirror_hemisphere")
+        m.def_function[transpose_latlon]("transpose_latlon")
+        m.def_function[rzonal_mean]("rzonal_mean")
+        m.def_function[vertical_pressure_integral]("vertical_pressure_integral")
+        m.def_function[dxdp]("dxdp")
+        m.def_function[vertical_pressure_integral_levels](
+            "vertical_pressure_integral_levels"
+        )
+        m.def_function[split_hemispheres]("split_hemispheres")
+        m.def_function[make_symmetric]("make_symmetric")
+        m.def_function[make_antisymmetric]("make_antisymmetric")
+        m.def_function[smooth_grid]("smooth_grid")
+        m.def_function[smooth_grid_mojo_ptrs]("smooth_grid_mojo_ptrs")
+        m.def_function[ggtrig_lat]("ggtrig_lat")
+        m.def_function[pressure_fill]("pressure_fill")
+        m.def_function[dlat_centered]("dlat_centered")
+        m.def_function[reverse_levels]("reverse_levels")
+        m.def_function[dlon_centered]("dlon_centered")
+        m.def_function[pressure_half_levels]("pressure_half_levels")
+        m.def_function[pressure_beta]("pressure_beta")
+        m.def_function[pressure_delhat]("pressure_delhat")
+        m.def_function[flat_boundary]("flat_boundary")
+        m.def_function[oilfill]("oilfill")
+        m.def_function[zx_meridional_mean]("zx_meridional_mean")
+        m.def_function[zx_deviation_meridional]("zx_deviation_meridional")
+        m.def_function[zx_deviation_weighted]("zx_deviation_weighted")
+        m.def_function[zx_deviation_pressure]("zx_deviation_pressure")
+        m.def_function[zx_trig_lat]("zx_trig_lat")
+        m.def_function[zx_dlat_centered]("zx_dlat_centered")
+        m.def_function[matrix_multiply]("matrix_multiply")
+        m.def_function[matrix_multiply_transpose]("matrix_multiply_transpose")
+        m.def_function[matrix_trace]("matrix_trace")
+        m.def_function[matrix_invert]("matrix_invert")
+        m.def_function[lag_correlation]("lag_correlation")
+        m.def_function[record_correlation]("record_correlation")
+        m.def_function[spectral_amplitude]("spectral_amplitude")
+        m.def_function[spectral_separate_reim]("spectral_separate_reim")
+        m.def_function[spectral_zero_mean]("spectral_zero_mean")
+        m.def_function[spectral_neg_m]("spectral_neg_m")
+        m.def_function[spectral_calpha]("spectral_calpha")
+        m.def_function[spectral_laplacian]("spectral_laplacian")
+        m.def_function[spectral_inv_laplacian]("spectral_inv_laplacian")
+        m.def_function[spectral_sum_over_m]("spectral_sum_over_m")
+        m.def_function[spectral_sum_over_n]("spectral_sum_over_n")
+        m.def_function[spectral_density_product]("spectral_density_product")
+        m.def_function[spectral_power_by_degree]("spectral_power_by_degree")
+        m.def_function[spectral_reduce_resolution]("spectral_reduce_resolution")
+        m.def_function[spectral_smooth]("spectral_smooth")
+        m.def_function[spectral_dlon]("spectral_dlon")
+        m.def_function[spectral_dlat]("spectral_dlat")
+        m.def_function[spectral_zonal_dev]("spectral_zonal_dev")
+        m.def_function[spectral_leith]("spectral_leith")
+        m.def_function[spectral_scale]("spectral_scale")
+        m.def_function[spectral_ggacof]("spectral_ggacof")
+        m.def_function[spectral_cofagg]("spectral_cofagg")
+        m.def_function[spectral_winds_from_qd]("spectral_winds_from_qd")
+        m.def_function[spectral_qd_from_winds]("spectral_qd_from_winds")
+        m.def_function[spectral_v_dot_grad_x]("spectral_v_dot_grad_x")
+        return m.finalize()
+    except e:
+        abort(String("failed to create cmcstat_kernels: ", e))

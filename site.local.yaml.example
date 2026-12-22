@@ -1,0 +1,16 @@
+# Copy to site.local.yaml (gitignored). Real absolute paths belong only there.
+# Leave a key null when you do not have that tree.
+
+pixi_ssm: null
+conda_channel: null
+ops_suites_root: null
+spooki_dir: null
+classifier_root: null
+ssm_python: null
+librmn_prefix: null
+publish_dir: null
+ci_secrets_file: null
+georef_ci_grids: null
+matrix_source: null
+spi_colormap_dir: null
+wms_colormap_dir: null
