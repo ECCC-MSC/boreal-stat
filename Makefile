@@ -1,7 +1,7 @@
 PIXI_CHECK := $(shell command -v pixi 2> /dev/null)
 PIXI_CMD := $(if $(PIXI_CHECK),pixi,. ./scripts/site_env.sh && : "$${PIXI_SSM:?set PIXI_SSM or pixi_ssm in site.local.yaml}" && . r.load.dot "$${PIXI_SSM}" && pixi)
 
-.PHONY: test lint typecheck conda-build conda-test test-publish test-publish-build publish publish-ssh publish-fortiers index-channel clean help
+.PHONY: test lint typecheck conda-build conda-test test-publish test-publish-build clean help
 
 test:
 	$(PIXI_CMD) run -e dev test
@@ -25,18 +25,6 @@ test-publish:
 test-publish-build:
 	CMC_STAT_TEST_PUBLISH_SOURCE=build $(PIXI_CMD) run -e packaging test-publish
 
-publish:
-	$(PIXI_CMD) run -e packaging publish
-
-publish-ssh:
-	$(PIXI_CMD) run -e packaging publish-ssh
-
-publish-fortiers:
-	$(PIXI_CMD) run -e packaging publish-fortiers
-
-index-channel:
-	$(PIXI_CMD) run -e packaging index-channel
-
 clean:
 	@if [ -n "$$CI" ]; then \
 		rm -rf .pixi .pixi-home .cache build dist; \
@@ -47,5 +35,5 @@ clean:
 
 help:
 	@echo "test / lint / typecheck — editable pixi -e dev"
-	@echo "conda-build / conda-test / publish-ssh — internal conda packaging"
+	@echo "conda-build / conda-test / test-publish — local conda packaging (CI publishes)"
 	@echo "Packaging details: PACKAGING.md"

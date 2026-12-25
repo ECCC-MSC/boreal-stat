@@ -1,31 +1,14 @@
-# Packaging for boreal-stat
+# Packaging
 
-Canonical import: **`boreal.stat`**. Distro name: **boreal-stat**.
+`boreal-stat` is distributed as a **Conda package** (`linux-64`, Python 3.12–3.14) via `CMDS/ci-components/conda-publish@v1.1.0`.
 
-Load pixi, then:
+## Channels
 
-```bash
-. r.load.dot "${PIXI_SSM:-}"
-make conda-build
-# /tmp is often tiny on login hosts — use a site filesystem for pixi envs
-export TMPDIR=$HOME/tmp/boreal-stat-conda-test
-mkdir -p "$TMPDIR"
-make conda-test
-make publish-ssh
+```toml
+channels = [
+  "https://conda.modular.com/max-nightly",
+  "fortiers",
+  "conda-forge",
+]
+channel-priority = "disabled"
 ```
-
-Channel: ``publish_dir` in site.local.yaml`. linux-64 only. No PyPI.
-
-Consumer install:
-
-```bash
-pixi add \
-  -c "${CMC_PUBLISH_DIR:-}" \
-  -c https://conda.modular.com/max-nightly \
-  -c fortiers \
-  -c conda-forge \
-  boreal-stat
-```
-
-Temporary `cmc_io_stat` re-export remains for boreal.io fstcomp / `boreal-io stats` until
-those call sites switch to `boreal.stat`.

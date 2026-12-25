@@ -36,7 +36,7 @@ if '/src/boreal/stat/' in text or text.endswith('/src/boreal/stat/__init__.py'):
 if 'site-packages' not in text:
     raise SystemExit('expected site-packages install, got: ' + text)
 root = path.parents[2]
-assert (root / 'cmcstat_kernels.mojo').is_file() or (root / 'cmcstat_kernels.so').is_file(), root
+assert (root / 'cmcstat_kernels.so').is_file(), f'missing cmcstat_kernels.so in {root}'
 assert m.available(), 'cmcstat_kernels failed to load'
 print('mojo bundle ok', root, 'available', True)
 "
@@ -44,9 +44,9 @@ print('mojo bundle ok', root, 'available', True)
 
 run_full_pytest() {
   local work="$1"
-  echo "=== pytest (not site7/georef — consumer gate) ==="
+  echo "=== pytest (consumer gate) ==="
   pixi_conda_test_run "${work}" env -u PYTHONPATH PYTHONNOUSERSITE=1 \
-    pytest -vrf -m "not spooki and not bench" "${ROOT}/tests"
+    pytest -vrf -m "not bench" "${ROOT}/tests" "${ROOT}/package_tests"
 }
 
 setup_from_channel() {
@@ -79,6 +79,7 @@ setup_from_channel() {
 
   write_pixi_conda_test_manifest "${work}" "${PY}" \
     'max = "==26.8.0.dev2026111105"' \
+    'boreal-io = ">=2026.12.10"' \
     'pytest = "*"' \
     "$(pixi_conda_test_pkg_dep "${PY}")"
 
@@ -93,6 +94,7 @@ channel-priority = "disabled"
 [dependencies]
 python = "${PY}.*"
 max = "==26.8.0.dev2026111105"
+boreal-io = ">=2026.12.10"
 pytest = "*"
 $(pixi_conda_test_pkg_dep "${PY}")
 EOF

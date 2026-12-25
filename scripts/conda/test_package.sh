@@ -26,26 +26,23 @@ fi
 unset LD_LIBRARY_PATH
 pixi_conda_test_cleanup_all
 
+MAX_PIN="$(python3 -c 'import tomllib; print(tomllib.load(open("'"${ROOT}"'/pyproject.toml", "rb"))["tool"]["pixi"]["dependencies"]["max"])')"
+
 for py in ${CMC_STAT_PYTHON_VERSIONS}; do
   echo "=== Python ${py} (pixi) ==="
   work=$(pixi_conda_test_workdir "${py}")
 
   write_pixi_conda_test_manifest "${work}" "${py}" \
-    'max = "==26.8.0.dev2026111105"' \
-    'numpy = ">=1.26"' \
+    "max = \"${MAX_PIN}\"" \
+    'numpy = ">=2,<3"' \
     'xarray = ">=2024.1"' \
     'pyyaml = ">=6"' \
-    'pip = "*"' \
+    'boreal-io = ">=2026.12.10"' \
     'pytest = "*"' \
     "$(pixi_conda_test_pkg_dep "${py}")"
 
   if ! pixi_conda_test_install "${work}"; then
     log_fail "pixi install python=${py} (max + boreal-stat)"
-    pixi_conda_test_cleanup "${work}"
-    continue
-  fi
-  if ! pixi_conda_test_run "${work}" python -m pip install -e "${ROOT}/../boreal-io"; then
-    log_fail "pip install boreal-io py${py}"
     pixi_conda_test_cleanup "${work}"
     continue
   fi
@@ -63,7 +60,7 @@ from pathlib import Path
 import boreal.stat
 import boreal.stat._mojo as m
 root = Path(boreal.stat.__file__).resolve().parents[2]
-assert (root / 'cmcstat_kernels.mojo').is_file() or (root / 'cmcstat_kernels.so').is_file(), root
+assert (root / 'cmcstat_kernels.so').is_file(), f'missing cmcstat_kernels.so in {root}'
 ok = m.available()
 print('mojo available', ok, 'root', root)
 assert ok, 'cmcstat_kernels failed to load from package'

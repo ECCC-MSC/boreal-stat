@@ -14,6 +14,7 @@ __all__ = [
     "FieldStats",
     "PairMetrics",
     "PairStats",
+    "__version__",
     "field_stats",
     "fststats",
     "pair_metrics",
@@ -24,4 +25,4 @@ __all__ = [
 try:
     __version__ = version("boreal-stat")
 except PackageNotFoundError:  # pragma: no cover
-    __version__ = "0.0.0"
+    __version__ = "2026.12.0"

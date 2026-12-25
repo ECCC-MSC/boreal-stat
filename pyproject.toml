@@ -93,11 +93,11 @@ boreal-stat = { path = ".", editable = true }
 pytest = ">=8.0"
 patchelf = "*"
 pyyaml = ">=6"
+boreal-io = ">=2026.12.10"
 
 [tool.pixi.feature.dev.pypi-dependencies]
 ruff = ">=0.16.2,<0.17"
 ty = ">=0.0.69,<0.0.70"
-boreal-io = { path = "../boreal-io", editable = true }
 
 [tool.pixi.feature.packaging.dependencies]
 hatch = "*"
@@ -136,9 +136,6 @@ build-mojo-ext = { cmd = "bash scripts/build_mojo_extensions.sh", description = 
 conda-build = "bash scripts/conda/build.sh"
 conda-test = "bash scripts/conda/test_package.sh"
 test-publish = "bash scripts/conda/test_publish.sh"
-publish = "bash scripts/conda/publish.sh"
-publish-ssh = "bash scripts/conda/publish_ssh.sh"
-publish-fortiers = "bash scripts/conda/upload_fortiers.sh"
 index-channel = "bash scripts/conda/index_channel.sh"
 
 [tool.boreal-stat]
